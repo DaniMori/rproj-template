@@ -9,23 +9,23 @@ editor_options:
 ```{r config}
 #| echo: false
 
-# TODO: Substitute "<username>" by your own GitHub user name, e.g.:
-#   GITHUB_USERNAME <- "JohnDoe"
-GITHUB_USERNAME <- "<username>"
 # TODO: Substitute "<author_name>" by your own name, as you want to be credited
 #   in attributions, e.g.:
 #   AUTHOR_NAME <- "John M. Doe, Ph.D."
-AUTHOR_NAME     <- "<author_name>"
+AUTHOR_NAME <- "<author_name>"
 # TODO: Change the following line to a fixed value if preferred, e.g.:
 #   creation_year   <- 2025L
 CREATION_YEAR   <- lubridate::now() |> lubridate::year()
-
+# TODO: Change if necssary (e.g. "https://codeberg.org/"):
+SERVER_URL <- "https://github.com/"
 
 # Objects created automatically (no need to edit)
 
 ## Repository configuration objects
-profile_url     <- paste0("https://github.com/", GITHUB_USERNAME)
-https_clone_url <- git2r::remote_url()
+https_clone_url <- git2r::remote_url()[1] # In case there's more than one
+server_username <- https_clone_url |> stringr::str_remove(SERVER_URL) |>
+  stringr::str_remove(paste0('/', https_clone_url |> basename()))
+profile_url     <- paste0(SERVER_URL, server_username)
 repo_url        <- https_clone_url |> tools::file_path_sans_ext()
 repo_name       <- basename(repo_url)
 
